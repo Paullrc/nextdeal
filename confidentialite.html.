@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politique de confidentialité - NEXTDEAL</title>
+  <style>
+    body {
+      background: #090b12;
+      color: #f5f6ff;
+      font-family: Arial, sans-serif;
+      max-width: 850px;
+      margin: 50px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    h1, h2 { color: #a78bfa; }
+    a { color: #22d3ee; }
+  </style>
+</head>
+<body>
+  <h1>Politique de confidentialité</h1>
+
+  <h2>1. Données personnelles</h2>
+  <p>NEXTDEAL ne demande pas de création de compte
+  et ne collecte pas volontairement de données
+  personnelles via un formulaire.</p>
+
+  <h2>2. Cookies</h2>
+  <p>Le site pourra utiliser des cookies ou
+  technologies similaires si certaines
+  fonctionnalités le nécessitent.</p>
+
+  <h2>3. Liens externes</h2>
+  <p>NEXTDEAL contient des liens vers des sites
+  marchands indépendants. Leurs propres politiques
+  de confidentialité s'appliquent.</p>
+
+  <h2>4. Affiliation</h2>
+  <p>Certains liens pourront être affiliés.
+  Les marchands peuvent utiliser des technologies
+  de suivi conformément à leurs propres règles.</p>
+
+  <h2>5. Contact</h2>
+  <p>Pour toute question concernant les données
+  personnelles : [AJOUTER UNE ADRESSE EMAIL].</p>
+
+  <p><a href="index.html">← Retour à NEXTDEAL</a></p>
+</body>
+</html>
