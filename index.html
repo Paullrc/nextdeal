@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTDEAL - Gaming & Bons Plans</title>
+<meta name="description" content="NEXTDEAL : découvre les meilleurs produits gaming, composants PC et bons plans high-tech.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090911;color:white;font-family:Arial,sans-serif}
+header{background:#11111e;border-bottom:1px solid #29253d;padding:20px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:29px;font-weight:900;color:#a855f7}
+.logo span{color:white}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:#b66cff}
+.hero{text-align:center;padding:85px 20px;background:radial-gradient(ellipse at top,#44206c 0%,#171025 40%,#090911 80%)}
+.hero h1{font-size:clamp(38px,6vw,65px);margin-bottom:18px}
+.hero h1 span{color:#b66cff}
+.hero p{color:#c7c2d4;font-size:17px;margin-bottom:28px}
+.search{max-width:570px;margin:auto;display:flex;background:#fff;border-radius:10px;overflow:hidden}
+.search input{flex:1;min-width:0;padding:17px;border:0;outline:none;font-size:15px}
+.search button{background:#9333ea;color:white;border:0;padding:0 24px;cursor:pointer;font-weight:bold}
+.section{padding:55px 7%}
+.section h2{font-size:27px;margin-bottom:25px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:13px}
+.cat{background:#171625;border:1px solid #302844;padding:22px 10px;text-align:center;border-radius:12px;cursor:pointer;transition:.2s}
+.cat:hover,.cat.active{border-color:#a855f7;background:#27183a}
+.cat .emoji{font-size:30px;display:block;margin-bottom:10px}
+.cat p{font-size:14px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+select{background:#171625;color:white;border:1px solid #39304d;padding:12px;border-radius:8px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.product{background:#151421;border:1px solid #29263a;border-radius:13px;overflow:hidden;transition:.2s}
+.product:hover{transform:translateY(-5px);border-color:#a855f7}
+.product-image{height:165px;background:linear-gradient(135deg,#252038,#171522);display:flex;align-items:center;justify-content:center;font-size:65px}
+.product-info{padding:18px}
+.tag{display:inline-block;background:#352047;color:#d9a8ff;font-size:11px;padding:5px 9px;border-radius:5px;margin-bottom:12px}
+.product h3{font-size:17px;margin-bottom:9px}
+.product p{font-size:13px;color:#aaa;margin-bottom:15px}
+.price{font-size:19px;font-weight:bold;color:#c084fc;margin-bottom:15px}
+.buy{display:block;text-align:center;background:#9333ea;color:white;text-decoration:none;padding:12px;border-radius:7px;font-weight:bold}
+.buy:hover{background:#7e22ce}
+.empty{color:#aaa;padding:25px;display:none}
+.banner{margin:0 7% 55px;background:linear-gradient(110deg,#30154d,#171329);padding:35px;border-radius:15px;text-align:center}
+.banner h2{margin-bottom:12px}
+.banner p{color:#c9bdd8;line-height:1.6}
+footer{background:#11111e;border-top:1px solid #29253d;text-align:center;padding:35px 15px;color:#aaa;font-size:13px}
+footer a{color:#c084fc;text-decoration:none}
+@media(max-width:600px){
+header{justify-content:center}
+nav{justify-content:center}
+.hero{padding:60px 15px}
+.section{padding:40px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NEXT<span>DEAL</span></div>
+<nav>
+<a href="#">Accueil</a>
+<a href="#categories">Catégories</a>
+<a href="#produits">Produits</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>LE GAMING AU <span>MEILLEUR PRIX</span></h1>
+<p>Découvre les composants PC, accessoires et bons plans gaming.</p>
+<div class="search">
+<input id="search" type="search" placeholder="Rechercher une carte graphique, un écran...">
+<button onclick="filterProducts()">Rechercher</button>
+</div>
+</section>
+
+<section class="section" id="categories">
+<h2>🔥 Nos catégories</h2>
+<div class="categories">
+<div class="cat active" onclick="setCategory('all',this)"><span class="emoji">🎮</span><p>Tout voir</p></div>
+<div class="cat" onclick="setCategory('gpu',this)"><span class="emoji">🖥️</span><p>Cartes graphiques</p></div>
+<div class="cat" onclick="setCategory('cpu',this)"><span class="emoji">⚡</span><p>Processeurs</p></div>
+<div class="cat" onclick="setCategory('pc',this)"><span class="emoji">💻</span><p>PC Gamer</p></div>
+<div class="cat" onclick="setCategory('screen',this)"><span class="emoji">🖥️</span><p>Écrans</p></div>
+<div class="cat" onclick="setCategory('accessory',this)"><span class="emoji">⌨️</span><p>Accessoires</p></div>
+</div>
+</section>
+
+<section class="section" id="produits">
+<h2>🚀 Nos produits</h2>
+<div class="filters">
+<select id="sort" onchange="filterProducts()">
+<option value="default">Trier les produits</option>
+<option value="name">Nom A à Z</option>
+</select>
+<select id="categoryFilter" onchange="filterProducts()">
+<option value="all">Toutes les catégories</option>
+<option value="gpu">Cartes graphiques</option>
+<option value="cpu">Processeurs</option>
+<option value="pc">PC Gamer</option>
+<option value="screen">Écrans</option>
+<option value="accessory">Accessoires</option>
+</select>
+</div>
+
+<div class="products" id="productList">
+
+<div class="product" data-category="gpu">
+<div class="product-image">🎮</div>
+<div class="product-info">
+<span class="tag">CARTE GRAPHIQUE</span>
+<h3>Carte graphique RTX</h3>
+<p>Découvrez les cartes graphiques NVIDIA GeForce RTX.</p>
+<div class="price">Prix à compléter</div>
+<a class="buy" href="#" target="_blank">Voir les offres</a>
+</div></div>
+
+<div class="product" data-category="cpu">
+<div class="product-image">⚡</div>
+<div class="product-info">
+<span class="tag">PROCESSEUR</span>
+<h3>AMD Ryzen</h3>
+<p>Découvrez les processeurs AMD Ryzen pour PC gamer.</p>
+<div class="price">Prix à compléter</div>
+<a class="buy" href="#" target="_blank">Voir les offres</a>
+</div></div>
+
+<div class="product" data-category="pc">
+<div class="product-image">🖥️</div>
+<div class="product-info">
+<span class="tag">PC GAMER</span>
+<h3>PC Gamer RGB</h3>
+<p>Des configurations gaming pour tous les budgets.</p>
+<div class="price">Prix à compléter</div>
+<a class="buy" href="#" target="_blank">Voir les offres</a>
+</div></div>
+
+<div class="product" data-category="screen">
+<div class="product-image">🖥️</div>
+<div class="product-info">
+<span class="tag">ÉCRAN GAMING</span>
+<h3>Écran OLED 240 Hz</h3>
+<p>Une expérience gaming fluide et immersive.</p>
+<div class="price">Prix à compléter</div>
+<a class="buy" href="#" target="_blank">Voir les offres</a>
+</div></div>
+
+<div class="product" data-category="accessory">
+<div class="product-image">⌨️</div>
+<div class="product-info">
+<span class="tag">CLAVIER</span>
+<h3>Clavier mécanique RGB</h3>
+<p>Un clavier pour les passionnés de gaming.</p>
+<div class="price">Prix à compléter</div>
+<a class="buy" href="#" target="_blank">Voir les offres</a>
+</div></div>
+
+<div class="product" data-category="accessory">
+<div class="product-image">🖱️</div>
+<div class="product-info">
+<span class="tag">SOURIS</span>
+<h3>Souris Gaming</h3>
+<p>Précision et rapidité pour tes parties.</p>
+<div class="price">Prix à compléter</div>
+<a class="buy" href="#" target="_blank">Voir les offres</a>
+</div></div>
+
+</div>
+<p class="empty" id="empty">Aucun produit trouvé.</p>
+</section>
+
+<div class="banner">
+<h2>💜 Bienvenue dans l'univers NEXTDEAL</h2>
+<p>Notre objectif : t'aider à trouver le meilleur matériel gaming au meilleur prix.<br>Retrouve régulièrement de nouveaux produits et bons plans.</p>
+</div>
+
+<footer id="contact">
+<div class="logo">NEXT<span>DEAL</span></div>
+<p style="margin:15px 0">Le meilleur du gaming, au meilleur prix.</p>
+<p>Contact : contact@nextdeal.fr (adresse à remplacer)</p>
+<p style="margin-top:15px">© 2026 NEXTDEAL - Tous droits réservés.</p>
+<p style="margin-top:12px">Les liens commerciaux et affiliés seront signalés clairement.</p>
+</footer>
+
+<script>
+let selectedCategory = 'all';
+
+function setCategory(category, element) {
+selectedCategory = category;
+document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
+element.classList.add('active');
+document.getElementById('categoryFilter').value=category;
+filterProducts();
+document.getElementById('produits').scrollIntoView({behavior:'smooth'});
+}
+
+function filterProducts() {
+const search=document.getElementById('search').value.toLowerCase();
+const category=document.getElementById('categoryFilter').value;
+const sort=document.getElementById('sort').value;
+const list=document.getElementById('productList');
+let cards=Array.from(list.querySelectorAll('.product'));
+
+cards.sort((a,b)=>{
+if(sort==='name') return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);
+return 0;
+});
+
+cards.forEach(card=>list.appendChild(card));
+let visible=0;
+
+cards.forEach(card=>{
+const matchesText=card.textContent.toLowerCase().includes(search);
+const matchesCategory=category==='all'||card.dataset.category===category;
+card.style.display=matchesText&&matchesCategory?'block':'none';
+if(matchesText&&matchesCategory) visible++;
+});
+
+document.getElementById('empty').style.display=visible?'none':'block';
+}
+
+document.getElementById('search').addEventListener('input',filterProducts);
+</script>
+</body>
+</html>
