@@ -28,6 +28,7 @@ a{text-decoration:none;color:inherit}
 header{
   position:sticky;top:0;z-index:10;
   background:#090b12f2;border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
 }
 .nav{
   max-width:1200px;margin:auto;padding:18px 22px;
@@ -40,96 +41,164 @@ nav{display:flex;gap:22px;flex-wrap:wrap}
 nav a{font-size:14px;color:var(--muted)}
 nav a:hover{color:var(--cyan)}
 .container{max-width:1200px;margin:auto;padding:0 22px}
+
 .hero{
   text-align:center;padding:85px 20px 75px;
   background:radial-gradient(ellipse at 50% 0%,#8b5cf640,transparent 65%);
 }
 .tag{
-  display:inline-block;padding:8px 14px;border:1px solid #55418b;
-  border-radius:30px;color:#c4b5fd;font-size:12px;font-weight:bold;
+  display:inline-block;padding:8px 14px;
+  border:1px solid #55418b;border-radius:30px;
+  color:#c4b5fd;font-size:12px;font-weight:bold;
 }
 h1{font-size:clamp(38px,6vw,65px);margin:22px 0 12px}
 h1 span{color:var(--purple)}
-.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:650px;margin:auto}
+.hero p{
+  color:var(--muted);font-size:17px;line-height:1.7;
+  max-width:650px;margin:auto;
+}
 .btn{
-  display:inline-block;padding:13px 20px;background:var(--purple);
-  border-radius:9px;color:white;font-weight:bold;border:0;cursor:pointer;
+  display:inline-block;padding:13px 20px;
+  background:var(--purple);border-radius:9px;
+  color:white;font-weight:bold;border:0;cursor:pointer;
 }
 .btn:hover{filter:brightness(1.2)}
 .btn.secondary{background:var(--panel2);border:1px solid var(--border)}
-.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:27px;flex-wrap:wrap}
+.hero-actions{
+  display:flex;justify-content:center;gap:12px;
+  margin-top:27px;flex-wrap:wrap;
+}
 section{padding:48px 0}
 .heading{margin-bottom:25px}
 h2{font-size:27px;margin:0 0 8px}
 .sub{color:var(--muted);font-size:14px;line-height:1.6}
+
 .categories{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:13px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:13px;
 }
 .category{
   background:var(--panel);border:1px solid var(--border);
-  border-radius:13px;padding:20px 8px;text-align:center;
-  cursor:pointer;color:white;
+  border-radius:13px;padding:20px 8px;
+  text-align:center;cursor:pointer;color:white;
 }
-.category:hover,.category.active{border-color:var(--purple);background:#201a36}
+.category:hover,.category.active{
+  border-color:var(--purple);background:#201a36;
+}
 .category .emoji{display:block;font-size:30px;margin-bottom:10px}
 .category strong{font-size:13px}
-.toolbar{display:flex;gap:12px;margin:22px 0;flex-wrap:wrap}
+
+.toolbar{
+  display:flex;gap:12px;margin:22px 0;flex-wrap:wrap;
+}
 .search,.sort{
   background:var(--panel);border:1px solid var(--border);
   color:white;padding:14px;border-radius:9px;
 }
 .search{flex:1;min-width:220px}
 .sort{min-width:170px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+.products{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
 .product{
   background:var(--panel);border:1px solid var(--border);
-  border-radius:14px;overflow:hidden;transition:.2s;
+  border-radius:14px;overflow:hidden;
+  transition:.2s;display:flex;flex-direction:column;
 }
-.product:hover{transform:translateY(-4px);border-color:var(--purple)}
+.product:hover{
+  transform:translateY(-4px);border-color:var(--purple);
+}
 .product-visual{
-  height:155px;display:grid;place-items:center;
+  height:200px;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;
   background:linear-gradient(135deg,#252044,#111827);
-  font-size:65px;
+  padding:15px;
 }
-.product-info{padding:19px}
-.product-type{font-size:11px;color:var(--cyan);font-weight:bold;letter-spacing:1px}
-.product h3{font-size:18px;margin:10px 0}
-.product p{font-size:13px;color:var(--muted);line-height:1.6;min-height:40px}
-.price{font-size:17px;font-weight:bold;margin:16px 0;color:#c4b5fd}
-.product-actions{display:grid;gap:9px}
-.product-actions a{text-align:center;font-size:13px}
-.merchant-links{display:flex;gap:7px;flex-wrap:wrap}
+.product-visual img{
+  width:100%;height:100%;object-fit:contain;
+  transition:transform .3s;
+}
+.product:hover .product-visual img{transform:scale(1.06)}
+.image-fallback{font-size:65px}
+
+.product-info{
+  padding:19px;display:flex;flex-direction:column;flex:1;
+}
+.product-type{
+  font-size:11px;color:var(--cyan);
+  font-weight:bold;letter-spacing:1px;text-transform:uppercase;
+}
+.product h3{font-size:17px;line-height:1.4;margin:10px 0}
+.product p{
+  font-size:13px;color:var(--muted);
+  line-height:1.6;min-height:40px;
+}
+.specs{
+  font-size:12px;color:#d7d2fa;
+  background:#201a36;border:1px solid #44336e;
+  border-radius:7px;padding:9px;margin:8px 0;
+}
+.price{
+  font-size:15px;font-weight:bold;
+  margin:12px 0;color:#c4b5fd;
+}
+.product-actions{
+  display:grid;gap:9px;margin-top:auto;
+}
+.merchant-links{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:7px;
+}
 .merchant-links a{
-  flex:1;text-align:center;padding:9px 5px;
+  text-align:center;padding:10px 5px;
   background:var(--panel2);border:1px solid var(--border);
   border-radius:7px;font-size:11px;
 }
 .merchant-links a:hover{border-color:var(--cyan)}
-.count{color:var(--muted);font-size:13px;margin:12px 0}
-.comparison{
-  overflow-x:auto;border:1px solid var(--border);border-radius:12px;
+.compare-toggle{
+  width:100%;padding:10px;
+  border:1px solid var(--border);
+  background:transparent;color:var(--muted);
+  border-radius:7px;cursor:pointer;
 }
-table{width:100%;border-collapse:collapse;min-width:580px}
-th,td{padding:16px;text-align:left;border-bottom:1px solid var(--border);font-size:14px}
+.compare-toggle:hover{border-color:var(--cyan)}
+.compare-toggle.selected{
+  background:#1b3440;border-color:var(--cyan);
+  color:var(--cyan);
+}
+.count{color:var(--muted);font-size:13px;margin:12px 0}
+
+.comparison{
+  overflow-x:auto;border:1px solid var(--border);
+  border-radius:12px;
+}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{
+  padding:15px;text-align:left;
+  border-bottom:1px solid var(--border);font-size:13px;
+}
 th{background:var(--panel2);color:#c4b5fd}
 tr:last-child td{border:0}
+.compare-empty{color:var(--muted);padding:20px}
+
 .guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .guide{
-  padding:23px;background:var(--panel);border:1px solid var(--border);
-  border-radius:13px;
+  padding:23px;background:var(--panel);
+  border:1px solid var(--border);border-radius:13px;
 }
 .guide .emoji{font-size:30px}
 .guide p{color:var(--muted);font-size:14px;line-height:1.6}
 .notice{
   background:#19152a;border:1px solid #55418b;
-  border-radius:12px;padding:20px;color:#d8d0f7;
-  font-size:13px;line-height:1.7;
+  border-radius:12px;padding:20px;
+  color:#d8d0f7;font-size:13px;line-height:1.7;
 }
 footer{
-  border-top:1px solid var(--border);padding:30px 20px;
-  text-align:center;color:var(--muted);font-size:13px;
+  border-top:1px solid var(--border);
+  padding:30px 20px;text-align:center;
+  color:var(--muted);font-size:13px;
 }
 footer a{color:#c4b5fd}
+
 @media(max-width:850px){
   .products{grid-template-columns:repeat(2,1fr)}
   .categories{grid-template-columns:repeat(3,1fr)}
@@ -148,7 +217,7 @@ footer a{color:#c4b5fd}
 
 <header>
   <div class="nav">
-    <a class="logo" href="#">NEXT<span>DEAL</span></a>
+    <a class="logo" href="#accueil">NEXT<span>DEAL</span></a>
     <nav>
       <a href="#accueil">Accueil</a>
       <a href="#categories">Catégories</a>
@@ -185,7 +254,7 @@ footer a{color:#c4b5fd}
 
   <div class="categories">
     <button class="category active" data-filter="all">
-      <span class="emoji">🔥</span><strong>Tout</strong>
+      <span class="emoji">🔥</span><strong>Tout voir</strong>
     </button>
     <button class="category" data-filter="gpu">
       <span class="emoji">🎮</span><strong>Cartes graphiques</strong>
@@ -202,13 +271,16 @@ footer a{color:#c4b5fd}
     <button class="category" data-filter="accessory">
       <span class="emoji">⌨️</span><strong>Accessoires</strong>
     </button>
+    <button class="category" data-filter="storage">
+      <span class="emoji">💾</span><strong>Stockage & RAM</strong>
+    </button>
   </div>
 </section>
 
 <section id="produits">
   <div class="heading">
-    <h2>Nos produits gaming</h2>
-    <p class="sub">Une sélection de matériel informatique et gaming.</p>
+    <h2>Le catalogue NEXTDEAL</h2>
+    <p class="sub">40 références gaming et high-tech.</p>
   </div>
 
   <div class="toolbar">
@@ -217,6 +289,7 @@ footer a{color:#c4b5fd}
     <select id="sort" class="sort">
       <option value="default">Tri par défaut</option>
       <option value="name">Nom A à Z</option>
+      <option value="name-desc">Nom Z à A</option>
     </select>
   </div>
 
@@ -227,8 +300,9 @@ footer a{color:#c4b5fd}
 <section id="comparateur">
   <div class="heading">
     <h2>Comparateur NEXTDEAL</h2>
-    <p class="sub">Retrouve les produits et leurs caractéristiques principales.</p>
+    <p class="sub">Sélectionne jusqu'à 4 produits à comparer.</p>
   </div>
+
   <div class="comparison">
     <table>
       <thead>
@@ -237,9 +311,16 @@ footer a{color:#c4b5fd}
           <th>Catégorie</th>
           <th>Caractéristiques</th>
           <th>Prix</th>
+          <th></th>
         </tr>
       </thead>
-      <tbody id="comparisonList"></tbody>
+      <tbody id="comparisonList">
+        <tr>
+          <td class="compare-empty" colspan="5">
+            Aucun produit sélectionné.
+          </td>
+        </tr>
+      </tbody>
     </table>
   </div>
 </section>
@@ -249,6 +330,7 @@ footer a{color:#c4b5fd}
     <h2>Nos conseils gaming</h2>
     <p class="sub">Bien choisir son équipement avant d'acheter.</p>
   </div>
+
   <div class="guides">
     <article class="guide">
       <span class="emoji">🎯</span>
@@ -272,10 +354,9 @@ footer a{color:#c4b5fd}
   <div class="notice">
     <strong>ℹ️ Transparence NEXTDEAL</strong><br>
     Les prix ne sont pas encore récupérés automatiquement.
-    Les boutons permettent de rechercher les produits chez les marchands.
-    NEXTDEAL pourra intégrer des liens affiliés lorsque les partenariats
-    seront activés. Certains liens pourront alors nous rémunérer sans
-    coût supplémentaire pour l'acheteur.
+    Les images sont recherchées à partir des références des produits.
+    Vérifie les photos et leurs droits d'utilisation avant une
+    exploitation commerciale. Les liens affiliés devront être signalés.
   </div>
 </section>
 
@@ -291,102 +372,51 @@ footer a{color:#c4b5fd}
 
 <script>
 const products = [
-  {
-    name:"NVIDIA GeForce RTX 5070",
-    category:"gpu",
-    emoji:"🎮",
-    description:"Carte graphique pour le gaming en haute résolution.",
-    specs:"12 Go GDDR7",
-    search:"NVIDIA GeForce RTX 5070"
-  },
-  {
-    name:"NVIDIA GeForce RTX 5060",
-    category:"gpu",
-    emoji:"🎮",
-    description:"Carte graphique pour les configurations gaming.",
-    specs:"8 Go GDDR7",
-    search:"NVIDIA GeForce RTX 5060"
-  },
-  {
-    name:"AMD Radeon RX 9070 XT",
-    category:"gpu",
-    emoji:"🔥",
-    description:"Carte graphique AMD pour le gaming performant.",
-    specs:"16 Go GDDR6",
-    search:"AMD Radeon RX 9070 XT"
-  },
-  {
-    name:"AMD Ryzen 7 9700X",
-    category:"cpu",
-    emoji:"⚡",
-    description:"Processeur AMD Ryzen pour PC gaming et polyvalent.",
-    specs:"8 cœurs / 16 threads",
-    search:"AMD Ryzen 7 9700X"
-  },
-  {
-    name:"AMD Ryzen 7 7800X3D",
-    category:"cpu",
-    emoji:"⚡",
-    description:"Processeur apprécié pour les configurations gaming.",
-    specs:"8 cœurs / 16 threads",
-    search:"AMD Ryzen 7 7800X3D"
-  },
-  {
-    name:"Intel Core i5-14400",
-    category:"cpu",
-    emoji:"⚙️",
-    description:"Processeur Intel pour PC polyvalent et gaming.",
-    specs:"10 cœurs / 16 threads",
-    search:"Intel Core i5 14400"
-  },
-  {
-    name:"PC Gamer RTX 5070",
-    category:"pc",
-    emoji:"🖥️",
-    description:"Configuration gaming à équiper selon ton budget.",
-    specs:"RTX 5070 / configuration à vérifier",
-    search:"PC Gamer RTX 5070"
-  },
-  {
-    name:"PC Gamer Ryzen 7",
-    category:"pc",
-    emoji:"🖥️",
-    description:"Configuration avec processeur AMD Ryzen 7.",
-    specs:"Ryzen 7 / configuration à vérifier",
-    search:"PC Gamer Ryzen 7"
-  },
-  {
-    name:"LG UltraGear OLED 27 pouces",
-    category:"screen",
-    emoji:"🖥️",
-    description:"Écran OLED conçu pour une expérience gaming immersive.",
-    specs:"OLED / 27 pouces",
-    search:"LG UltraGear OLED 27 pouces"
-  },
-  {
-    name:"Samsung Odyssey OLED",
-    category:"screen",
-    emoji:"🖥️",
-    description:"Écran gaming OLED pour une image immersive.",
-    specs:"OLED / caractéristiques selon modèle",
-    search:"Samsung Odyssey OLED gaming"
-  },
-  {
-    name:"SteelSeries Apex Pro TKL",
-    category:"accessory",
-    emoji:"⌨️",
-    description:"Clavier gaming compact et personnalisable.",
-    specs:"Clavier mécanique TKL",
-    search:"SteelSeries Apex Pro TKL"
-  },
-  {
-    name:"Logitech G502 HERO",
-    category:"accessory",
-    emoji:"🖱️",
-    description:"Souris gaming avec boutons programmables.",
-    specs:"Souris filaire gaming",
-    search:"Logitech G502 HERO"
-  }
+{id:1,name:"ASUS TUF Gaming GeForce RTX 5070 OC 12 Go",category:"gpu",specs:"12 Go GDDR7 • PCIe 5.0",description:"Carte graphique NVIDIA Blackwell, refroidissement triple ventilateur.",query:"ASUS TUF RTX 5070 OC"},
+{id:2,name:"Zotac Gaming GeForce RTX 5070 Twin Edge 12 Go",category:"gpu",specs:"12 Go GDDR7 • double ventilateur",description:"Format compact pour une configuration gaming récente.",query:"Zotac RTX 5070 Twin Edge"},
+{id:3,name:"MSI GeForce RTX 5070 Gaming Trio 12 Go",category:"gpu",specs:"12 Go GDDR7 • triple ventilateur",description:"Carte graphique MSI de la gamme Gaming Trio.",query:"MSI RTX 5070 Gaming Trio"},
+{id:4,name:"Gigabyte GeForce RTX 5070 Eagle OC 12 Go",category:"gpu",specs:"12 Go GDDR7 • OC",description:"Carte graphique Gigabyte Eagle avec refroidissement Windforce.",query:"Gigabyte RTX 5070 Eagle OC"},
+{id:5,name:"ASUS Dual GeForce RTX 5060 Ti 16 Go",category:"gpu",specs:"16 Go GDDR7 • double ventilateur",description:"Version 16 Go de la GeForce RTX 5060 Ti.",query:"ASUS Dual RTX 5060 Ti 16GB"},
+{id:6,name:"MSI GeForce RTX 5060 Ventus 2X 8 Go",category:"gpu",specs:"8 Go GDDR7 • double ventilateur",description:"Carte graphique compacte MSI Ventus.",query:"MSI RTX 5060 Ventus 2X"},
+{id:7,name:"Sapphire Pulse Radeon RX 9070 XT 16 Go",category:"gpu",specs:"16 Go GDDR6 • PCIe 5.0",description:"Carte graphique AMD RDNA 4, édition Sapphire Pulse.",query:"Sapphire Pulse RX 9070 XT"},
+{id:8,name:"PowerColor Hellhound Radeon RX 9070 XT 16 Go",category:"gpu",specs:"16 Go GDDR6 • triple ventilateur",description:"Modèle Hellhound de la Radeon RX 9070 XT.",query:"PowerColor Hellhound RX 9070 XT"},
+
+{id:9,name:"AMD Ryzen 5 9600X",category:"cpu",specs:"6 cœurs / 12 threads • AM5",description:"Processeur Zen 5 pour PC gaming et polyvalent.",query:"AMD Ryzen 5 9600X"},
+{id:10,name:"AMD Ryzen 7 9700X",category:"cpu",specs:"8 cœurs / 16 threads • AM5",description:"Processeur Zen 5 efficace pour le jeu et la création.",query:"AMD Ryzen 7 9700X"},
+{id:11,name:"AMD Ryzen 7 7800X3D",category:"cpu",specs:"8 cœurs / 16 threads • 3D V-Cache",description:"Processeur AM5 très apprécié pour les configurations gaming.",query:"AMD Ryzen 7 7800X3D"},
+{id:12,name:"AMD Ryzen 7 9800X3D",category:"cpu",specs:"8 cœurs / 16 threads • 3D V-Cache",description:"Processeur gaming Zen 5 avec mémoire 3D V-Cache.",query:"AMD Ryzen 7 9800X3D"},
+{id:13,name:"AMD Ryzen 9 9900X",category:"cpu",specs:"12 cœurs / 24 threads • AM5",description:"Processeur polyvalent haut de gamme.",query:"AMD Ryzen 9 9900X"},
+{id:14,name:"Intel Core Ultra 7 265K",category:"cpu",specs:"20 cœurs • LGA1851",description:"Processeur Intel Core Ultra pour PC de bureau.",query:"Intel Core Ultra 7 265K"},
+{id:15,name:"Intel Core i7-14700K",category:"cpu",specs:"20 cœurs / 28 threads • LGA1700",description:"Processeur Intel Core de 14e génération.",query:"Intel Core i7 14700K"},
+
+{id:16,name:"ASUS ROG G700 (configuration RTX 5070)",category:"pc",specs:"PC fixe gaming • RTX 5070",description:"Configuration gaming de bureau ASUS ROG.",query:"ASUS ROG G700 RTX 5070"},
+{id:17,name:"MSI MAG Infinite S3 (configuration RTX 5070)",category:"pc",specs:"PC fixe gaming • RTX 5070",description:"Tour gaming MSI de la gamme MAG Infinite.",query:"MSI MAG Infinite S3 RTX 5070"},
+{id:18,name:"HP OMEN 25L (configuration RTX 4060)",category:"pc",specs:"PC fixe gaming • RTX 4060",description:"Tour gaming compacte HP OMEN.",query:"HP OMEN 25L RTX 4060"},
+{id:19,name:"Lenovo Legion Tower 5 (configuration RTX 4070)",category:"pc",specs:"PC fixe gaming • RTX 4070",description:"PC gaming Lenovo Legion Tower.",query:"Lenovo Legion Tower 5 RTX 4070"},
+{id:20,name:"Acer Predator Orion 5000",category:"pc",specs:"PC fixe gaming • gamme Predator",description:"Tour gaming Acer Predator Orion.",query:"Acer Predator Orion 5000"},
+
+{id:21,name:"ASUS ROG Swift OLED PG27AQDM",category:"screen",specs:"27 pouces • QHD • OLED • 240 Hz",description:"Écran OLED gaming QHD à haute fréquence.",query:"ASUS ROG Swift OLED PG27AQDM"},
+{id:22,name:"Samsung Odyssey OLED G8 G80SD 32 pouces",category:"screen",specs:"32 pouces • 4K • OLED • 240 Hz",description:"Écran gaming OLED 4K de la gamme Odyssey.",query:"Samsung Odyssey OLED G8 G80SD"},
+{id:23,name:"LG UltraGear 27GS95QE-B",category:"screen",specs:"27 pouces • QHD • OLED • 240 Hz",description:"Moniteur OLED gaming LG UltraGear.",query:"LG UltraGear 27GS95QE-B"},
+{id:24,name:"MSI MAG 274QRF QD E2",category:"screen",specs:"27 pouces • QHD • Rapid IPS • 180 Hz",description:"Écran gaming Rapid IPS avec Quantum Dot.",query:"MSI MAG 274QRF QD E2"},
+{id:25,name:"AOC Q27G3XMN",category:"screen",specs:"27 pouces • QHD • Mini-LED • 180 Hz",description:"Écran gaming Mini-LED avec HDR.",query:"AOC Q27G3XMN"},
+{id:26,name:"Gigabyte M27Q X",category:"screen",specs:"27 pouces • QHD • IPS • 240 Hz",description:"Écran gaming QHD 240 Hz.",query:"Gigabyte M27Q X"},
+
+{id:27,name:"SteelSeries Apex Pro TKL Gen 3",category:"accessory",specs:"Clavier mécanique • format TKL • OmniPoint",description:"Clavier gaming à switches réglables.",query:"SteelSeries Apex Pro TKL Gen 3"},
+{id:28,name:"SteelSeries Apex Pro Mini Gen 3",category:"accessory",specs:"Clavier mécanique • 60 % • OmniPoint",description:"Clavier compact avec switches réglables.",query:"SteelSeries Apex Pro Mini Gen 3"},
+{id:29,name:"Logitech G PRO X SUPERLIGHT 2",category:"accessory",specs:"Souris sans fil • capteur HERO 2",description:"Souris gaming légère de la gamme PRO.",query:"Logitech G PRO X SUPERLIGHT 2"},
+{id:30,name:"Razer Viper V3 Pro",category:"accessory",specs:"Souris sans fil • HyperSpeed",description:"Souris esports sans fil Razer.",query:"Razer Viper V3 Pro"},
+{id:31,name:"Logitech G502 X PLUS",category:"accessory",specs:"Souris sans fil • LIGHTFORCE • RGB",description:"Souris gaming polyvalente avec éclairage RGB.",query:"Logitech G502 X PLUS"},
+{id:32,name:"SteelSeries Arctis Nova 7 Wireless",category:"accessory",specs:"Casque sans fil • multi-plateforme",description:"Casque gaming sans fil SteelSeries.",query:"SteelSeries Arctis Nova 7 Wireless"},
+{id:33,name:"HyperX Cloud III Wireless",category:"accessory",specs:"Casque sans fil • DTS Headphone:X",description:"Casque gaming sans fil HyperX.",query:"HyperX Cloud III Wireless"},
+{id:34,name:"Elgato Stream Deck MK.2",category:"accessory",specs:"15 touches LCD personnalisables",description:"Contrôleur de raccourcis pour streaming et création.",query:"Elgato Stream Deck MK2"},
+
+{id:35,name:"Samsung 990 PRO 2 To NVMe",category:"storage",specs:"SSD M.2 NVMe PCIe 4.0 • 2 To",description:"SSD haute performance pour PC et PS5 compatible.",query:"Samsung 990 PRO 2TB"},
+{id:36,name:"WD_BLACK SN850X 2 To",category:"storage",specs:"SSD M.2 NVMe PCIe 4.0 • 2 To",description:"SSD gaming WD_BLACK.",query:"WD Black SN850X 2TB"},
+{id:37,name:"Crucial T500 2 To",category:"storage",specs:"SSD M.2 NVMe PCIe 4.0 • 2 To",description:"SSD NVMe pour PC gaming et création.",query:"Crucial T500 2TB"},
+{id:38,name:"Kingston Fury Beast DDR5 32 Go 6000 MT/s",category:"storage",specs:"32 Go • 2 × 16 Go • DDR5-6000",description:"Kit mémoire DDR5 pour plateforme récente.",query:"Kingston Fury Beast DDR5 32GB 6000"},
+{id:39,name:"G.Skill Trident Z5 Neo RGB 32 Go DDR5-6000 CL30",category:"storage",specs:"32 Go • 2 × 16 Go • CL30 • AMD EXPO",description:"Kit DDR5 avec éclairage RGB.",query:"G.Skill Trident Z5 Neo RGB 32GB 6000 CL30"},
+{id:40,name:"Corsair Vengeance DDR5 32 Go 6000 MT/s",category:"storage",specs:"32 Go • 2 × 16 Go • DDR5-6000",description:"Kit mémoire DDR5 Corsair.",query:"Corsair Vengeance DDR5 32GB 6000"}
 ];
 
 const categoryNames = {
@@ -394,7 +424,8 @@ const categoryNames = {
   cpu:"Processeur",
   pc:"PC Gamer",
   screen:"Écran",
-  accessory:"Accessoire"
+  accessory:"Accessoire",
+  storage:"Stockage & RAM"
 };
 
 const merchants = [
@@ -417,73 +448,223 @@ const merchants = [
 ];
 
 let currentCategory="all";
+let selectedProducts=new Set();
+
+const productList=document.getElementById("productList");
+const comparisonList=document.getElementById("comparisonList");
+const searchInput=document.getElementById("search");
+const sortSelect=document.getElementById("sort");
+
+/* IMAGES AUTOMATIQUES */
+
+function imageUrl(product){
+  return "https://tse1.mm.bing.net/th?q="+
+    encodeURIComponent(product.query+" product photo")+
+    "&w=700&h=480&c=7&rs=1&p=0";
+}
+
+/* AFFICHAGE DES PRODUITS */
 
 function renderProducts(){
-  const search=document.getElementById("search").value.toLowerCase();
-  const sort=document.getElementById("sort").value;
+
+  const search=searchInput.value.trim().toLowerCase();
+  const sort=sortSelect.value;
 
   let filtered=products.filter(p=>{
-    const categoryMatch=currentCategory==="all" || p.category===currentCategory;
-    const searchMatch=(p.name+" "+p.description+" "+p.specs).toLowerCase().includes(search);
+
+    const categoryMatch=
+      currentCategory==="all" ||
+      p.category===currentCategory;
+
+    const searchMatch=(
+      p.name+" "+p.description+" "+p.specs
+    ).toLowerCase().includes(search);
+
     return categoryMatch && searchMatch;
   });
 
   if(sort==="name"){
-    filtered.sort((a,b)=>a.name.localeCompare(b.name));
+    filtered.sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+  }
+
+  if(sort==="name-desc"){
+    filtered.sort((a,b)=>b.name.localeCompare(a.name,"fr"));
   }
 
   document.getElementById("count").textContent=
-    filtered.length+" produit(s) affiché(s)";
+    filtered.length+" produit(s) affiché(s) sur "+products.length;
 
-  document.getElementById("productList").innerHTML=filtered.map(p=>`
+  productList.innerHTML=filtered.map(p=>`
+
     <article class="product">
-      <div class="product-visual">${p.emoji}</div>
+
+      <div class="product-visual">
+
+        <img
+          src="${imageUrl(p)}"
+          alt="${p.name}"
+          loading="lazy"
+          onerror="this.outerHTML='<span class=&quot;image-fallback&quot;>🖥️</span>'"
+        >
+
+      </div>
+
       <div class="product-info">
-        <span class="product-type">${categoryNames[p.category]}</span>
+
+        <span class="product-type">
+          ${categoryNames[p.category]}
+        </span>
+
         <h3>${p.name}</h3>
+
         <p>${p.description}</p>
-        <div class="price">Prix à vérifier</div>
+
+        <div class="specs">${p.specs}</div>
+
+        <div class="price">Prix : à vérifier</div>
+
         <div class="product-actions">
-          <strong style="font-size:12px;color:#a4acc0">Rechercher chez :</strong>
+
+          <strong style="font-size:12px;color:#a4acc0">
+            Comparer les boutiques :
+          </strong>
+
           <div class="merchant-links">
+
             ${merchants.map(m=>`
-              <a href="${m.url(p.search)}" target="_blank" rel="noopener noreferrer">
+              <a
+                href="${m.url(p.name)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 ${m.name}
               </a>
             `).join("")}
+
           </div>
+
+          <button
+            class="compare-toggle ${selectedProducts.has(p.id)?"selected":""}"
+            data-id="${p.id}"
+          >
+            ${selectedProducts.has(p.id)
+              ?"✓ Ajouté au comparateur"
+              :"＋ Ajouter au comparateur"}
+          </button>
+
         </div>
+
       </div>
+
     </article>
-  `).join("");
 
-  renderComparison(filtered);
+  `).join("") || '<p class="sub">Aucun produit trouvé.</p>';
 }
 
-function renderComparison(list){
-  document.getElementById("comparisonList").innerHTML=list.map(p=>`
-    <tr>
-      <td><strong>${p.name}</strong></td>
-      <td>${categoryNames[p.category]}</td>
-      <td>${p.specs}</td>
-      <td>À vérifier</td>
-    </tr>
-  `).join("");
+/* COMPARATEUR */
+
+function renderComparison(){
+
+  const selected=products.filter(p=>selectedProducts.has(p.id));
+
+  comparisonList.innerHTML=selected.length
+    ? selected.map(p=>`
+
+      <tr>
+        <td><strong>${p.name}</strong></td>
+        <td>${categoryNames[p.category]}</td>
+        <td>${p.specs}</td>
+        <td>À vérifier</td>
+        <td>
+          <button
+            class="compare-toggle selected"
+            data-remove="${p.id}"
+          >
+            Retirer
+          </button>
+        </td>
+      </tr>
+
+    `).join("")
+    : `
+      <tr>
+        <td class="compare-empty" colspan="5">
+          Aucun produit sélectionné pour le moment.
+        </td>
+      </tr>
+    `;
 }
+
+/* FILTRES */
 
 document.querySelectorAll(".category").forEach(button=>{
+
   button.addEventListener("click",()=>{
+
     currentCategory=button.dataset.filter;
-    document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+
+    document.querySelectorAll(".category").forEach(b=>{
+      b.classList.remove("active");
+    });
+
     button.classList.add("active");
+
     renderProducts();
+
   });
+
 });
 
-document.getElementById("search").addEventListener("input",renderProducts);
-document.getElementById("sort").addEventListener("change",renderProducts);
+/* RECHERCHE ET TRI */
+
+searchInput.addEventListener("input",renderProducts);
+sortSelect.addEventListener("change",renderProducts);
+
+/* AJOUT ET RETRAIT DU COMPARATEUR */
+
+productList.addEventListener("click",event=>{
+
+  const button=event.target.closest("[data-id]");
+
+  if(!button)return;
+
+  const id=Number(button.dataset.id);
+
+  if(selectedProducts.has(id)){
+    selectedProducts.delete(id);
+  }else{
+
+    if(selectedProducts.size>=4){
+      alert("Tu peux comparer 4 produits maximum.");
+      return;
+    }
+
+    selectedProducts.add(id);
+  }
+
+  renderProducts();
+  renderComparison();
+
+});
+
+comparisonList.addEventListener("click",event=>{
+
+  const button=event.target.closest("[data-remove]");
+
+  if(!button)return;
+
+  selectedProducts.delete(Number(button.dataset.remove));
+
+  renderProducts();
+  renderComparison();
+
+});
+
+/* INITIALISATION */
 
 renderProducts();
+renderComparison();
+
 </script>
 
 </body>
