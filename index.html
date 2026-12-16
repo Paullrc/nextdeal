@@ -17,6 +17,7 @@
   --text:#f5f6ff;
   --muted:#a4acc0;
   --border:#293149;
+  --green:#34d399;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -40,6 +41,7 @@ header{
 nav{display:flex;gap:22px;flex-wrap:wrap}
 nav a{font-size:14px;color:var(--muted)}
 nav a:hover{color:var(--cyan)}
+nav a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .container{max-width:1200px;margin:auto;padding:0 22px}
 
 .hero{
@@ -95,7 +97,16 @@ h2{font-size:27px;margin:0 0 8px}
   color:white;padding:14px;border-radius:9px;
 }
 .search{flex:1;min-width:220px}
-.sort{min-width:170px}
+.sort{min-width:190px}
+.search:focus,.sort:focus{border-color:var(--purple);outline:none;box-shadow:0 0 0 3px #8b5cf633}
+.deal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.deal-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.deal-card h3{font-size:15px;line-height:1.45;margin:0}
+.deal-card .deal-price{font-size:20px;font-weight:800;color:var(--green)}
+.deal-card a{display:block;text-align:center;padding:10px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;font-size:12px}
+.deal-card a:hover{border-color:var(--cyan)}
+.update-line{font-size:12px;color:var(--muted);margin-top:8px}
+.empty-deals{background:var(--panel);border:1px dashed var(--border);border-radius:12px;padding:22px;color:var(--muted);line-height:1.6}
 
 .products{
   display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
@@ -203,11 +214,13 @@ footer a{color:#c4b5fd}
   .products{grid-template-columns:repeat(2,1fr)}
   .categories{grid-template-columns:repeat(3,1fr)}
   .guides{grid-template-columns:1fr}
+  .deal-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:550px){
   .products{grid-template-columns:1fr}
   .categories{grid-template-columns:repeat(2,1fr)}
   nav{gap:12px}
+  .deal-grid{grid-template-columns:1fr}
   .nav{justify-content:center}
 }
 </style>
@@ -222,6 +235,7 @@ footer a{color:#c4b5fd}
       <a href="#accueil">Accueil</a>
       <a href="#categories">Catégories</a>
       <a href="#produits">Produits</a>
+      <a href="#bons-plans">Bons plans</a>
       <a href="#comparateur">Comparateur</a>
       <a href="#guides">Guides</a>
     </nav>
@@ -290,11 +304,23 @@ footer a{color:#c4b5fd}
       <option value="default">Tri par défaut</option>
       <option value="name">Nom A à Z</option>
       <option value="name-desc">Nom Z à A</option>
+      <option value="price-asc">Prix croissant</option>
+      <option value="price-desc">Prix décroissant</option>
     </select>
   </div>
 
   <p class="count" id="count"></p>
+  <p class="update-line" id="lastUpdate">Dernière mise à jour des prix : vérification...</p>
   <div class="products" id="productList"></div>
+</section>
+
+<section id="bons-plans">
+  <div class="heading">
+    <h2>Les bons plans NEXTDEAL</h2>
+    <p class="sub">Retrouve ici les produits dont le prix est disponible dans notre fichier de prix.</p>
+  </div>
+  <div class="deal-grid" id="dealList"></div>
+  <p class="update-line">Un prix affiché n’est pas nécessairement une promotion. Vérifie toujours le prix final et la disponibilité chez le marchand.</p>
 </section>
 
 <section id="comparateur">
@@ -452,6 +478,7 @@ let selectedProducts=new Set();
 
 /* PRIX CHARGES DEPUIS data/prices.json */
 let priceData = {};
+let lastPriceUpdate = null;
 
 async function loadPrices(){
   try{
@@ -460,6 +487,7 @@ async function loadPrices(){
 
     const data = await response.json();
 
+    lastPriceUpdate = data.last_update || null;
     priceData = Object.fromEntries(
       (Array.isArray(data.products) ? data.products : [])
         .map(product => [Number(product.id), product])
@@ -471,19 +499,25 @@ async function loadPrices(){
 
   renderProducts();
   renderComparison();
+  renderBonsPlans();
+  renderLastUpdate();
+}
+
+function numericPrice(id){
+  const raw=priceData[id]?.price;
+  if(raw===null || raw===undefined || raw==="") return null;
+  const value=Number(raw);
+  return Number.isFinite(value) ? value : null;
 }
 
 function formatPrice(id){
-  const price = priceData[id]?.price;
+  const price = numericPrice(id);
 
-  if(price === null || price === undefined || price === ""){
+  if(price === null){
     return "Prix indisponible";
   }
 
-  const numericPrice = Number(price);
-  if(!Number.isFinite(numericPrice)) return "Prix indisponible";
-
-  return numericPrice.toLocaleString("fr-FR", {
+  return price.toLocaleString("fr-FR", {
     style:"currency",
     currency:"EUR"
   });
@@ -491,6 +525,7 @@ function formatPrice(id){
 
 const productList=document.getElementById("productList");
 const comparisonList=document.getElementById("comparisonList");
+const dealList=document.getElementById("dealList");
 const searchInput=document.getElementById("search");
 const sortSelect=document.getElementById("sort");
 
@@ -528,6 +563,16 @@ function renderProducts(){
 
   if(sort==="name-desc"){
     filtered.sort((a,b)=>b.name.localeCompare(a.name,"fr"));
+  }
+
+  if(sort==="price-asc" || sort==="price-desc"){
+    filtered.sort((a,b)=>{
+      const pa=numericPrice(a.id), pb=numericPrice(b.id);
+      if(pa===null && pb===null) return a.name.localeCompare(b.name,"fr");
+      if(pa===null) return 1;
+      if(pb===null) return -1;
+      return sort==="price-asc" ? pa-pb : pb-pa;
+    });
   }
 
   document.getElementById("count").textContent=
@@ -598,6 +643,36 @@ function renderProducts(){
     </article>
 
   `).join("") || '<p class="sub">Aucun produit trouvé.</p>';
+}
+
+/* BONS PLANS ET DATE DE MISE A JOUR */
+function renderBonsPlans(){
+  const available=products
+    .filter(p=>numericPrice(p.id)!==null)
+    .sort((a,b)=>numericPrice(a.id)-numericPrice(b.id))
+    .slice(0,6);
+
+  dealList.innerHTML=available.length ? available.map(p=>`
+    <article class="deal-card">
+      <span class="product-type">${categoryNames[p.category]}</span>
+      <h3>${p.name}</h3>
+      <div class="deal-price">${formatPrice(p.id)}</div>
+      <a href="${merchants[0].url(p.name)}" target="_blank" rel="noopener noreferrer">Voir chez Amazon</a>
+      <a href="${merchants[1].url(p.name)}" target="_blank" rel="noopener noreferrer">Voir chez Cdiscount</a>
+    </article>
+  `).join("") : '<div class="empty-deals">Aucun prix disponible pour le moment. Dès que le fichier data/prices.json contiendra des prix vérifiés, les produits apparaîtront ici automatiquement.</div>';
+}
+
+function renderLastUpdate(){
+  const target=document.getElementById("lastUpdate");
+  if(!lastPriceUpdate){
+    target.textContent="Dernière mise à jour des prix : aucune mise à jour enregistrée.";
+    return;
+  }
+  const date=new Date(lastPriceUpdate);
+  target.textContent="Dernière mise à jour des prix : "+(
+    Number.isNaN(date.getTime()) ? lastPriceUpdate : date.toLocaleString("fr-FR")
+  );
 }
 
 /* COMPARATEUR */
