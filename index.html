@@ -193,6 +193,18 @@ h2{font-size:27px;margin:0 0 8px}
 }
 .count{color:var(--muted);font-size:13px;margin:12px 0}
 
+.filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.price-filter{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;background:var(--panel);border:1px solid var(--border);padding:11px 13px;border-radius:9px;cursor:pointer}
+.price-filter input{accent-color:var(--purple);width:16px;height:16px}
+.clear-search{padding:11px 14px;background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:9px;cursor:pointer}
+.clear-search:hover{border-color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 auto 30px;max-width:760px}
+.stat{background:#121725cc;border:1px solid var(--border);border-radius:12px;padding:15px;text-align:center}
+.stat strong{display:block;font-size:23px;color:var(--cyan);margin-bottom:4px}
+.stat span{font-size:12px;color:var(--muted)}
+@media(max-width:550px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+
+
 .comparison{
   overflow-x:auto;border:1px solid var(--border);
   border-radius:12px;
@@ -272,6 +284,11 @@ footer a{color:#c4b5fd}
     <a href="#produits" class="btn">Découvrir les produits</a>
     <a href="#comparateur" class="btn secondary">Comparer</a>
   </div>
+  <div class="stats" aria-label="Statistiques du catalogue">
+    <div class="stat"><strong id="statProducts">40</strong><span>Produits référencés</span></div>
+    <div class="stat"><strong id="statCategories">6</strong><span>Catégories</span></div>
+    <div class="stat"><strong id="statPrices">0</strong><span>Prix disponibles</span></div>
+  </div>
 </section>
 
 <div class="container">
@@ -315,8 +332,9 @@ footer a{color:#c4b5fd}
 
   <div class="toolbar">
     <input id="search" class="search" type="search"
-      placeholder="Rechercher un produit...">
-    <select id="sort" class="sort">
+      placeholder="Rechercher un produit..." aria-label="Rechercher un produit">
+    <button id="clearSearch" class="clear-search" type="button">Effacer</button>
+    <select id="sort" class="sort" aria-label="Trier les produits">
       <option value="default">Tri par défaut</option>
       <option value="name">Nom A à Z</option>
       <option value="name-desc">Nom Z à A</option>
@@ -326,6 +344,9 @@ footer a{color:#c4b5fd}
   </div>
 
   <p class="count" id="count"></p>
+  <div class="filter-row">
+    <label class="price-filter"><input type="checkbox" id="availableOnly"> Afficher uniquement les produits avec un prix disponible</label>
+  </div>
   <p class="update-line" id="lastUpdate">Dernière mise à jour des prix : vérification...</p>
   <div class="products" id="productList"></div>
 </section>
@@ -498,6 +519,7 @@ const merchants = [
 
 let currentCategory="all";
 let selectedProducts=new Set();
+let availableOnly=false;
 
 /* PRIX CHARGES DEPUIS data/prices.json */
 let priceData = {};
@@ -524,6 +546,7 @@ async function loadPrices(){
   renderComparison();
   renderBonsPlans();
   renderLastUpdate();
+  renderStats();
 }
 
 function numericPrice(id){
@@ -577,7 +600,8 @@ function renderProducts(){
       p.name+" "+p.description+" "+p.specs
     ).toLowerCase().includes(search);
 
-    return categoryMatch && searchMatch;
+    const priceMatch=!availableOnly || numericPrice(p.id)!==null;
+    return categoryMatch && searchMatch && priceMatch;
   });
 
   if(sort==="name"){
@@ -688,6 +712,12 @@ function renderBonsPlans(){
   `).join("") : '<div class="empty-deals">Aucun prix disponible pour le moment. Dès que le fichier data/prices.json contiendra des prix vérifiés, les produits apparaîtront ici automatiquement.</div>';
 }
 
+function renderStats(){
+  document.getElementById("statProducts").textContent=products.length;
+  document.getElementById("statCategories").textContent=Object.keys(categoryNames).length;
+  document.getElementById("statPrices").textContent=products.filter(p=>numericPrice(p.id)!==null).length;
+}
+
 function renderLastUpdate(){
   const target=document.getElementById("lastUpdate");
   if(!lastPriceUpdate){
@@ -758,6 +788,19 @@ document.querySelectorAll(".category").forEach(button=>{
 
 searchInput.addEventListener("input",renderProducts);
 sortSelect.addEventListener("change",renderProducts);
+document.getElementById("availableOnly").addEventListener("change",event=>{
+  availableOnly=event.target.checked;
+  renderProducts();
+});
+document.getElementById("clearSearch").addEventListener("click",()=>{
+  searchInput.value="";
+  document.getElementById("availableOnly").checked=false;
+  availableOnly=false;
+  currentCategory="all";
+  document.querySelectorAll(".category").forEach(button=>button.classList.toggle("active",button.dataset.filter==="all"));
+  sortSelect.value="default";
+  renderProducts();
+});
 
 /* FICHES PRODUITS */
 const productModal=document.getElementById("productModal");
