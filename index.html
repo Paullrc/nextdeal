@@ -450,6 +450,45 @@ const merchants = [
 let currentCategory="all";
 let selectedProducts=new Set();
 
+/* PRIX CHARGES DEPUIS data/prices.json */
+let priceData = {};
+
+async function loadPrices(){
+  try{
+    const response = await fetch("./data/prices.json?t=" + Date.now());
+    if(!response.ok) throw new Error("Fichier prices.json introuvable");
+
+    const data = await response.json();
+
+    priceData = Object.fromEntries(
+      (Array.isArray(data.products) ? data.products : [])
+        .map(product => [Number(product.id), product])
+    );
+  }catch(error){
+    console.error("Erreur de chargement des prix :", error);
+    priceData = {};
+  }
+
+  renderProducts();
+  renderComparison();
+}
+
+function formatPrice(id){
+  const price = priceData[id]?.price;
+
+  if(price === null || price === undefined || price === ""){
+    return "Prix indisponible";
+  }
+
+  const numericPrice = Number(price);
+  if(!Number.isFinite(numericPrice)) return "Prix indisponible";
+
+  return numericPrice.toLocaleString("fr-FR", {
+    style:"currency",
+    currency:"EUR"
+  });
+}
+
 const productList=document.getElementById("productList");
 const comparisonList=document.getElementById("comparisonList");
 const searchInput=document.getElementById("search");
@@ -521,7 +560,7 @@ function renderProducts(){
 
         <div class="specs">${p.specs}</div>
 
-        <div class="price">Prix : à vérifier</div>
+        <div class="price">Prix : ${formatPrice(p.id)}</div>
 
         <div class="product-actions">
 
@@ -574,7 +613,7 @@ function renderComparison(){
         <td><strong>${p.name}</strong></td>
         <td>${categoryNames[p.category]}</td>
         <td>${p.specs}</td>
-        <td>À vérifier</td>
+        <td>${formatPrice(p.id)}</td>
         <td>
           <button
             class="compare-toggle selected"
@@ -662,8 +701,7 @@ comparisonList.addEventListener("click",event=>{
 
 /* INITIALISATION */
 
-renderProducts();
-renderComparison();
+loadPrices();
 
 </script>
 
