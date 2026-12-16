@@ -172,6 +172,21 @@ h2{font-size:27px;margin:0 0 8px}
   border-radius:7px;cursor:pointer;
 }
 .compare-toggle:hover{border-color:var(--cyan)}
+.details-button{width:100%;padding:11px;border:1px solid #55418b;background:#201a36;color:#ddd6fe;border-radius:7px;cursor:pointer;font-weight:bold}
+.details-button:hover{border-color:var(--cyan);color:var(--cyan)}
+.product-modal{position:fixed;inset:0;z-index:30;background:#000b;display:none;align-items:center;justify-content:center;padding:18px}
+.product-modal.open{display:flex}
+.modal-content{width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;position:relative;box-shadow:0 20px 70px #0009}
+.modal-close{position:absolute;right:14px;top:14px;width:38px;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);color:white;font-size:22px;cursor:pointer}
+.modal-layout{display:grid;grid-template-columns:minmax(180px,.9fr) 1.1fr;gap:22px;align-items:start}
+.modal-image{width:100%;height:250px;object-fit:contain;background:linear-gradient(135deg,#252044,#111827);border-radius:12px;padding:12px;margin-top:30px}
+.modal-info{padding-top:28px}
+.modal-info h2{font-size:22px;line-height:1.35;padding-right:28px}
+.modal-price{font-size:22px;font-weight:800;color:#c4b5fd;margin:15px 0}
+.modal-specs{background:#201a36;border:1px solid #44336e;border-radius:8px;padding:12px;font-size:13px;line-height:1.6}
+.modal-merchants{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
+.modal-merchants a{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center;font-size:13px}
+.modal-merchants a:hover{border-color:var(--cyan)}
 .compare-toggle.selected{
   background:#1b3440;border-color:var(--cyan);
   color:var(--cyan);
@@ -216,6 +231,7 @@ footer a{color:#c4b5fd}
   .guides{grid-template-columns:1fr}
   .deal-grid{grid-template-columns:repeat(2,1fr)}
 }
+@media(max-width:650px){.modal-layout{grid-template-columns:1fr}.modal-image{height:210px;margin-top:35px}.modal-info{padding-top:0}}
 @media(max-width:550px){
   .products{grid-template-columns:1fr}
   .categories{grid-template-columns:repeat(2,1fr)}
@@ -388,6 +404,13 @@ footer a{color:#c4b5fd}
 
 </div>
 </main>
+
+<div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
 
 <footer>
   <div class="logo">NEXT<span>DEAL</span></div>
@@ -627,6 +650,8 @@ function renderProducts(){
 
           </div>
 
+          <button class="details-button" data-details="${p.id}">Voir la fiche produit</button>
+
           <button
             class="compare-toggle ${selectedProducts.has(p.id)?"selected":""}"
             data-id="${p.id}"
@@ -734,9 +759,43 @@ document.querySelectorAll(".category").forEach(button=>{
 searchInput.addEventListener("input",renderProducts);
 sortSelect.addEventListener("change",renderProducts);
 
+/* FICHES PRODUITS */
+const productModal=document.getElementById("productModal");
+const modalBody=document.getElementById("modalBody");
+const modalClose=document.getElementById("modalClose");
+function openProductDetails(id){
+  const product=products.find(p=>p.id===id);
+  if(!product)return;
+  modalBody.innerHTML=`
+    <div class="modal-layout">
+      <img class="modal-image" src="${imageUrl(product)}" alt="${product.name}">
+      <div class="modal-info">
+        <span class="product-type">${categoryNames[product.category]}</span>
+        <h2 id="modalTitle">${product.name}</h2>
+        <p class="sub">${product.description}</p>
+        <div class="modal-price">Prix : ${formatPrice(product.id)}</div>
+        <div class="modal-specs"><strong>Caractéristiques</strong><br>${product.specs}</div>
+        <h3>Comparer chez les marchands</h3>
+        <div class="modal-merchants">
+          ${merchants.map(merchant=>`<a href="${merchant.url(product.name)}" target="_blank" rel="noopener noreferrer">Voir chez ${merchant.name}</a>`).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+  productModal.classList.add("open");
+  document.body.style.overflow="hidden";
+  modalClose.focus();
+}
+function closeProductDetails(){productModal.classList.remove("open");document.body.style.overflow="";}
+modalClose.addEventListener("click",closeProductDetails);
+productModal.addEventListener("click",event=>{if(event.target===productModal)closeProductDetails();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape" && productModal.classList.contains("open"))closeProductDetails();});
 /* AJOUT ET RETRAIT DU COMPARATEUR */
 
 productList.addEventListener("click",event=>{
+
+  const detailsButton=event.target.closest("[data-details]");
+  if(detailsButton){openProductDetails(Number(detailsButton.dataset.details));return;}
 
   const button=event.target.closest("[data-id]");
 
